@@ -12,7 +12,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
             <Head title="Email verification" />
 
             {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
+                <div className="mb-4 rounded-2xl border border-primary/20 bg-primary/10 p-3 text-center text-sm font-semibold text-primary">
                     A new verification link has been sent to the email address
                     you provided during registration.
                 </div>
@@ -40,7 +40,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
 }
 
 VerifyEmail.layout = {
-    title: 'Verify email',
+    title: 'Verify your blueprint email',
     description:
-        'Please verify your email address by clicking on the link we just emailed to you.',
+        'Confirm the email address we just sent a verification link to.',
 };

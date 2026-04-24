@@ -13,6 +13,23 @@ export type FlashToast = {
     message: string;
 };
 
+export type PaginationLink = {
+    url: string | null;
+    label: string;
+    active: boolean;
+};
+
+export type PaginatedCollection<T> = {
+    current_page: number;
+    data: T[];
+    from: number | null;
+    last_page: number;
+    links: PaginationLink[];
+    per_page: number;
+    to: number | null;
+    total: number;
+};
+
 export type AuthLayoutProps = {
     children?: ReactNode;
     name?: string;

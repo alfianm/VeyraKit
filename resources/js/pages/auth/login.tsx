@@ -107,7 +107,7 @@ export default function Login({
             </Form>
 
             {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
+                <div className="mb-4 rounded-2xl border border-primary/20 bg-primary/10 p-3 text-center text-sm font-semibold text-primary">
                     {status}
                 </div>
             )}
@@ -116,6 +116,6 @@ export default function Login({
 }
 
 Login.layout = {
-    title: 'Log in to your account',
-    description: 'Enter your email and password below to log in',
+    title: 'Log in to the control room',
+    description: 'Use your credentials to continue into the blueprint shell.',
 };

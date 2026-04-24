@@ -23,18 +23,17 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Recovery code',
+                title: 'Recovery blueprint code',
                 description:
-                    'Please confirm access to your account by entering one of your emergency recovery codes.',
-                toggleText: 'login using an authentication code',
+                    'Enter one emergency recovery code to reopen the control room.',
+                toggleText: 'use an authentication code',
             };
         }
 
         return {
-            title: 'Authentication code',
-            description:
-                'Enter the authentication code provided by your authenticator application.',
-            toggleText: 'login using a recovery code',
+            title: 'Authentication checkpoint',
+            description: 'Enter the code from your authenticator application.',
+            toggleText: 'use a recovery code',
         };
     }, [showRecoveryInput]);
 

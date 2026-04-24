@@ -9,9 +9,12 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-display:
+        'Newsreader', ui-serif, Georgia, Cambria, 'Times New Roman', Times,
+        serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -62,74 +65,90 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: oklch(0.985 0.012 247);
+    --foreground: oklch(0.19 0.055 252);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.19 0.055 252);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.19 0.055 252);
+    --primary: oklch(0.56 0.14 255);
+    --primary-foreground: oklch(0.99 0.006 247);
+    --secondary: oklch(0.95 0.018 248);
+    --secondary-foreground: oklch(0.25 0.055 252);
+    --muted: oklch(0.95 0.015 247);
+    --muted-foreground: oklch(0.47 0.04 252);
+    --accent: oklch(0.69 0.1 235);
+    --accent-foreground: oklch(0.15 0.05 252);
     --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --destructive-foreground: oklch(0.99 0.006 247);
+    --border: oklch(0.89 0.02 248);
+    --input: oklch(0.89 0.02 248);
+    --ring: oklch(0.62 0.11 252);
+    --chart-1: oklch(0.52 0.2 260);
+    --chart-2: oklch(0.72 0.16 230);
+    --chart-3: oklch(0.62 0.13 205);
+    --chart-4: oklch(0.46 0.14 275);
+    --chart-5: oklch(0.78 0.1 245);
+    --radius: 0.72rem;
+    --sidebar: oklch(0.97 0.01 247);
+    --sidebar-foreground: oklch(0.24 0.045 252);
+    --sidebar-primary: oklch(0.56 0.14 255);
+    --sidebar-primary-foreground: oklch(0.99 0.006 247);
+    --sidebar-accent: oklch(0.94 0.015 248);
+    --sidebar-accent-foreground: oklch(0.24 0.045 252);
+    --sidebar-border: oklch(0.87 0.02 248);
+    --sidebar-ring: oklch(0.62 0.11 252);
+    --blueprint-line: color-mix(in oklch, var(--primary) 12%, transparent);
+    --blueprint-line-strong: color-mix(
+        in oklch,
+        var(--primary) 32%,
+        transparent
+    );
+    --blueprint-glow: color-mix(in oklch, var(--accent) 16%, transparent);
+    --blueprint-noise: 0.13;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.2 0.022 252);
+    --foreground: oklch(0.94 0.01 246);
+    --card: oklch(0.24 0.024 252);
+    --card-foreground: oklch(0.94 0.01 246);
+    --popover: oklch(0.24 0.024 252);
+    --popover-foreground: oklch(0.94 0.01 246);
+    --primary: oklch(0.7 0.1 242);
+    --primary-foreground: oklch(0.13 0.045 255);
+    --secondary: oklch(0.3 0.02 252);
+    --secondary-foreground: oklch(0.92 0.015 246);
+    --muted: oklch(0.29 0.02 252);
+    --muted-foreground: oklch(0.75 0.018 246);
+    --accent: oklch(0.64 0.08 225);
+    --accent-foreground: oklch(0.12 0.04 254);
     --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --destructive-foreground: oklch(0.96 0.015 246);
+    --border: oklch(0.38 0.02 252);
+    --input: oklch(0.38 0.02 252);
+    --ring: oklch(0.67 0.09 240);
+    --chart-1: oklch(0.73 0.15 240);
+    --chart-2: oklch(0.63 0.14 215);
+    --chart-3: oklch(0.55 0.16 270);
+    --chart-4: oklch(0.78 0.1 245);
+    --chart-5: oklch(0.5 0.12 205);
+    --sidebar: oklch(0.22 0.022 252);
+    --sidebar-foreground: oklch(0.92 0.015 246);
+    --sidebar-primary: oklch(0.7 0.1 242);
+    --sidebar-primary-foreground: oklch(0.12 0.04 254);
+    --sidebar-accent: oklch(0.28 0.02 252);
+    --sidebar-accent-foreground: oklch(0.94 0.01 246);
+    --sidebar-border: oklch(0.35 0.02 252);
+    --sidebar-ring: oklch(0.67 0.09 240);
+    --blueprint-line: color-mix(in oklch, var(--primary) 14%, transparent);
+    --blueprint-line-strong: color-mix(
+        in oklch,
+        var(--primary) 36%,
+        transparent
+    );
+    --blueprint-glow: color-mix(in oklch, var(--accent) 16%, transparent);
+    --blueprint-noise: 0.16;
 }
 
 @layer base {
@@ -137,7 +156,184 @@
         @apply border-border;
     }
 
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground antialiased;
+        background-image:
+            radial-gradient(
+                circle at 100% -10%,
+                color-mix(in oklch, var(--primary) 10%, transparent),
+                transparent 30rem
+            ),
+            linear-gradient(
+                180deg,
+                color-mix(in oklch, var(--primary) 4%, transparent),
+                transparent 24rem
+            );
+        background-size: auto, auto;
+    }
+
+    ::selection {
+        @apply bg-primary text-primary-foreground;
+    }
+}
+
+@layer components {
+    .admin-shell {
+        background:
+            linear-gradient(
+                180deg,
+                color-mix(in oklch, var(--primary) 6%, transparent),
+                transparent 22rem
+            ),
+            radial-gradient(
+                circle at 100% -10%,
+                color-mix(in oklch, var(--accent) 10%, transparent),
+                transparent 30rem
+            ),
+            var(--background);
+    }
+
+    .marketing-shell {
+        background:
+            radial-gradient(
+                circle at 100% -10%,
+                color-mix(in oklch, var(--primary) 12%, transparent),
+                transparent 32rem
+            ),
+            radial-gradient(
+                circle at -10% 120%,
+                color-mix(in oklch, var(--accent) 10%, transparent),
+                transparent 30rem
+            ),
+            var(--background);
+    }
+
+    .admin-card {
+        border: 1px solid color-mix(in oklch, var(--border) 92%, transparent);
+        background-color: color-mix(in oklch, var(--card) 96%, transparent);
+        box-shadow: 0 14px 36px
+            color-mix(in oklch, var(--foreground) 8%, transparent);
+    }
+
+    .admin-panel {
+        border: 1px solid color-mix(in oklch, var(--border) 92%, transparent);
+        background-color: color-mix(
+            in oklch,
+            var(--background) 92%,
+            transparent
+        );
+    }
+
+    .blueprint-canvas {
+        background:
+            radial-gradient(
+                circle at 74% 12%,
+                var(--blueprint-glow),
+                transparent 24rem
+            ),
+            linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
+            var(--background);
+        background-size:
+            auto,
+            2.75rem 2.75rem,
+            2.75rem 2.75rem,
+            auto;
+    }
+
+    .blueprint-panel {
+        border-color: var(--blueprint-line-strong);
+        border-width: 1px;
+        background-color: color-mix(in oklch, var(--card) 90%, transparent);
+        color: var(--card-foreground);
+        box-shadow: 0 24px 90px
+            color-mix(in oklch, var(--primary) 12%, transparent);
+        backdrop-filter: blur(16px);
+    }
+
+    .blueprint-kicker {
+        @apply text-xs font-semibold tracking-[0.28em] text-primary uppercase;
+    }
+
+    .blueprint-spine {
+        @apply pointer-events-none absolute top-0 bottom-0 hidden w-px lg:block;
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            var(--blueprint-line-strong) 14%,
+            var(--blueprint-line-strong) 78%,
+            transparent
+        );
+    }
+
+    .blueprint-spine::before,
+    .blueprint-spine::after {
+        @apply absolute -left-1.5 size-3 rounded-full border bg-background;
+        border-color: var(--blueprint-line-strong);
+        content: '';
+    }
+
+    .blueprint-spine::before {
+        top: 13%;
+    }
+
+    .blueprint-spine::after {
+        bottom: 21%;
+    }
+
+    .blueprint-app-shell {
+        background:
+            radial-gradient(
+                circle at 74% 12%,
+                var(--blueprint-glow),
+                transparent 24rem
+            ),
+            linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
+            var(--background);
+        background-size:
+            auto,
+            2.75rem 2.75rem,
+            2.75rem 2.75rem,
+            auto;
+    }
+
+    .blueprint-entrance {
+        animation: blueprint-rise 680ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+@keyframes blueprint-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .blueprint-entrance {
+        animation: none;
+    }
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

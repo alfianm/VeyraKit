@@ -13,10 +13,12 @@ export default function Appearance() {
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Appearance settings"
-                    description="Update your account's appearance settings"
+                    title="Appearance"
+                    description="Set your preferred color mode for the admin interface."
                 />
-                <AppearanceTabs />
+                <div className="admin-panel rounded-xl p-4">
+                    <AppearanceTabs />
+                </div>
             </div>
         </>
     );

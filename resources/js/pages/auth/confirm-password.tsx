@@ -45,7 +45,7 @@ export default function ConfirmPassword() {
 }
 
 ConfirmPassword.layout = {
-    title: 'Confirm your password',
+    title: 'Confirm secure access',
     description:
-        'This is a secure area of the application. Please confirm your password before continuing.',
+        'This checkpoint protects sensitive blueprint settings before continuing.',
 };

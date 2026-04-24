@@ -1,5 +1,19 @@
 <?php
 
+use App\Http\Controllers\AccessControlController;
+use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\AppSettings\AppSettingsController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InternalNotificationController;
+use App\Http\Controllers\JobMonitorController;
+use App\Http\Controllers\LoginSessionController;
+use App\Http\Controllers\MediaAssetController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RecycleBinController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SystemHealthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
@@ -8,7 +22,107 @@ Route::inertia('/', 'welcome', [
 ])->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 });
+
+Route::middleware(['auth', 'verified', 'admin'])->group(function (): void {
+    Route::get('users/export', [UserController::class, 'export'])->name('users.export');
+    Route::delete('users/bulk', [UserController::class, 'bulkDestroy'])->name('users.bulk-destroy');
+    Route::post('users/{user}/invitation', [UserController::class, 'sendInvitation'])->name('users.invitation');
+    Route::resource('users', UserController::class)->except(['show']);
+});
+
+Route::middleware(['auth', 'verified', 'permission:manage roles'])
+    ->prefix('access-control')
+    ->name('access.')
+    ->group(function (): void {
+        Route::get('/', [AccessControlController::class, 'index'])->name('index');
+        Route::get('roles/create', [RoleController::class, 'create'])->name('roles.create');
+        Route::post('roles', [RoleController::class, 'store'])->name('roles.store');
+        Route::get('roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit');
+        Route::patch('roles/{role}', [RoleController::class, 'update'])->name('roles.update');
+        Route::delete('roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy');
+        Route::post('permissions', [PermissionController::class, 'store'])->name('permissions.store');
+        Route::delete('permissions/{permission}', [PermissionController::class, 'destroy'])->name('permissions.destroy');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:manage app settings'])
+    ->prefix('app-settings')
+    ->name('app-settings.')
+    ->group(function (): void {
+        Route::redirect('/', '/app-settings/general');
+        Route::get('general', [AppSettingsController::class, 'editGeneral'])->name('general.edit');
+        Route::patch('general', [AppSettingsController::class, 'updateGeneral'])->name('general.update');
+        Route::get('branding', [AppSettingsController::class, 'editBranding'])->name('branding.edit');
+        Route::patch('branding', [AppSettingsController::class, 'updateBranding'])->name('branding.update');
+        Route::get('localization', [AppSettingsController::class, 'editLocalization'])->name('localization.edit');
+        Route::patch('localization', [AppSettingsController::class, 'updateLocalization'])->name('localization.update');
+        Route::get('email', [AppSettingsController::class, 'editEmail'])->name('email.edit');
+        Route::patch('email', [AppSettingsController::class, 'updateEmail'])->name('email.update');
+        Route::get('notifications', [AppSettingsController::class, 'editNotifications'])->name('notifications.edit');
+        Route::patch('notifications', [AppSettingsController::class, 'updateNotifications'])->name('notifications.update');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:view activity logs'])
+    ->prefix('activity')
+    ->name('activity.')
+    ->group(function (): void {
+        Route::get('/', [ActivityLogController::class, 'index'])->name('index');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:manage media'])
+    ->resource('media', MediaAssetController::class)
+    ->parameters(['media' => 'media'])
+    ->only(['index', 'store', 'destroy']);
+
+Route::middleware(['auth', 'verified', 'permission:view system health'])
+    ->get('system/health', SystemHealthController::class)
+    ->name('system.health');
+
+Route::middleware(['auth', 'verified', 'permission:manage jobs'])
+    ->prefix('system/jobs')
+    ->name('system.jobs.')
+    ->group(function (): void {
+        Route::get('/', [JobMonitorController::class, 'index'])->name('index');
+        Route::post('failed/{uuid}/retry', [JobMonitorController::class, 'retry'])->name('retry');
+        Route::delete('failed/{uuid}', [JobMonitorController::class, 'destroy'])->name('destroy');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:view login history'])
+    ->prefix('security/sessions')
+    ->name('security.sessions.')
+    ->group(function (): void {
+        Route::get('/', [LoginSessionController::class, 'index'])->name('index');
+        Route::delete('{session}', [LoginSessionController::class, 'destroy'])->name('destroy');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:manage recycle bin'])
+    ->prefix('recycle-bin')
+    ->name('recycle-bin.')
+    ->group(function (): void {
+        Route::get('/', [RecycleBinController::class, 'index'])->name('index');
+        Route::patch('users/{user}/restore', [RecycleBinController::class, 'restoreUser'])->name('users.restore');
+        Route::delete('users/{user}', [RecycleBinController::class, 'forceDeleteUser'])->name('users.force-delete');
+        Route::patch('media/{media}/restore', [RecycleBinController::class, 'restoreMedia'])->name('media.restore');
+        Route::delete('media/{media}', [RecycleBinController::class, 'forceDeleteMedia'])->name('media.force-delete');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:view notifications'])
+    ->prefix('notifications')
+    ->name('notifications.')
+    ->group(function (): void {
+        Route::get('/', [InternalNotificationController::class, 'index'])->name('index');
+        Route::patch('read-all', [InternalNotificationController::class, 'markAllRead'])->name('read-all');
+        Route::patch('{notification}/read', [InternalNotificationController::class, 'markRead'])->name('read');
+        Route::delete('{notification}', [InternalNotificationController::class, 'destroy'])->name('destroy');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:view reports'])
+    ->prefix('reports')
+    ->name('reports.')
+    ->group(function (): void {
+        Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('export/{type}', [ReportController::class, 'export'])->name('export');
+    });
 
 require __DIR__.'/settings.php';

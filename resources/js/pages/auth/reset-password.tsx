@@ -88,6 +88,6 @@ export default function ResetPassword({ token, email }: Props) {
 }
 
 ResetPassword.layout = {
-    title: 'Reset password',
-    description: 'Please enter your new password below',
+    title: 'Reset secure key',
+    description: 'Set a new password for your Azure Blueprint account.',
 };

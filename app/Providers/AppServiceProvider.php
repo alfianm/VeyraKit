@@ -2,9 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\AppSetting;
+use App\Support\Access;
+use App\Support\LoginEventRecorder;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -24,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureEventListeners();
     }
 
     /**
@@ -32,6 +39,11 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+
+        if (! app()->runningInConsole()) {
+            Access::syncWhenReady();
+            AppSetting::applyRuntimeConfiguration();
+        }
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
@@ -46,5 +58,11 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    protected function configureEventListeners(): void
+    {
+        Event::listen(Login::class, [LoginEventRecorder::class, 'login']);
+        Event::listen(Logout::class, [LoginEventRecorder::class, 'logout']);
     }
 }
