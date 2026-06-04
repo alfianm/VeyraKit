@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { NavGroup } from '@/types/navigation';
 
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
@@ -9,6 +10,7 @@ declare module '@inertiajs/core' {
             adminNotifications: {
                 unread: number;
             };
+            menus: NavGroup[];
             [key: string]: unknown;
         };
     }

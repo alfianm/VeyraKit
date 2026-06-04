@@ -3,12 +3,16 @@
 use App\Http\Controllers\AccessControlController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AppSettings\AppSettingsController;
+use App\Http\Controllers\Builder\BuilderController;
+use App\Http\Controllers\Builder\BuilderMenuController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocsController;
 use App\Http\Controllers\InternalNotificationController;
 use App\Http\Controllers\JobMonitorController;
 use App\Http\Controllers\LoginSessionController;
 use App\Http\Controllers\MediaAssetController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RecycleBinController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
@@ -21,8 +25,18 @@ Route::inertia('/', 'welcome', [
     'canRegister' => Features::enabled(Features::registration()),
 ])->name('home');
 
+Route::get('docs', [DocsController::class, 'index'])->name('docs.index');
+Route::get('docs/{slug}', [DocsController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('docs.show');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+    Route::get('admin/docs', [DocsController::class, 'index'])->name('admin.docs.index');
+    Route::get('admin/docs/{slug}', [DocsController::class, 'show'])
+        ->where('slug', '[a-z0-9-]+')
+        ->name('admin.docs.show');
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function (): void {
@@ -125,4 +139,32 @@ Route::middleware(['auth', 'verified', 'permission:view reports'])
         Route::get('export/{type}', [ReportController::class, 'export'])->name('export');
     });
 
+Route::middleware(['auth', 'verified'])
+    ->prefix('builder')
+    ->name('builder.')
+    ->group(function (): void {
+        Route::get('/', [BuilderController::class, 'index'])
+            ->middleware('permission:view builder|manage builder')
+            ->name('index');
+
+        Route::middleware('permission:manage builder')->group(function (): void {
+            Route::get('create', [BuilderController::class, 'create'])->name('create');
+            Route::post('draft', [BuilderController::class, 'draft'])->name('draft');
+            Route::post('preview', [BuilderController::class, 'preview'])->name('preview');
+            Route::post('generate', [BuilderController::class, 'generate'])->name('generate');
+            Route::get('menus/manage', [BuilderMenuController::class, 'index'])->name('menus.index');
+            Route::post('menus', [BuilderMenuController::class, 'store'])->name('menus.store');
+            Route::post('menus/reorder', [BuilderMenuController::class, 'reorder'])->name('menus.reorder');
+            Route::delete('menus/{menu}', [BuilderMenuController::class, 'destroy'])->name('menus.destroy');
+            Route::get('{resource}/edit', [BuilderController::class, 'edit'])->name('edit');
+            Route::delete('{resource}', [BuilderController::class, 'destroy'])->name('destroy');
+        });
+    });
+
+// builder:start product
+Route::middleware(['auth', 'verified'])
+    ->resource('products', ProductController::class)
+    ->names('products')
+    ->except(['show']);
+// builder:end product
 require __DIR__.'/settings.php';

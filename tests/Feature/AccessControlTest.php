@@ -16,6 +16,7 @@ beforeEach(function () {
 
 it('allows admins to view the access control screen', function () {
     $admin = User::factory()->admin()->create();
+    $permissionCount = count(Access::permissions());
 
     $this->actingAs($admin)
         ->get(route('access.index'))
@@ -23,9 +24,9 @@ it('allows admins to view the access control screen', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('access/index')
             ->has('roles', 2)
-            ->has('permissions', 12)
+            ->has('permissions', $permissionCount)
             ->where('stats.roles', 2)
-            ->where('stats.permissions', 12),
+            ->where('stats.permissions', $permissionCount),
         );
 });
 

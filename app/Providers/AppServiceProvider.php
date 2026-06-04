@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\AppSetting;
 use App\Support\Access;
+use App\Support\Builder\BuilderNavigation;
 use App\Support\LoginEventRecorder;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
@@ -42,6 +43,8 @@ class AppServiceProvider extends ServiceProvider
 
         if (! app()->runningInConsole()) {
             Access::syncWhenReady();
+            BuilderNavigation::syncCoreMenusWhenReady();
+            BuilderNavigation::syncGeneratedResourceMenusWhenReady();
             AppSetting::applyRuntimeConfiguration();
         }
 

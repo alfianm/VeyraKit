@@ -164,9 +164,7 @@ export default function UserForm({
                                         required={!isEditing && !sendInvitation}
                                     />
                                     <InputError
-                                        message={
-                                            errors.password_confirmation
-                                        }
+                                        message={errors.password_confirmation}
                                     />
                                 </div>
                             </div>

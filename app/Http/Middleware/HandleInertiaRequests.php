@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\AppSetting;
 use App\Models\InternalNotification;
 use App\Models\User;
+use App\Support\Builder\BuilderNavigation;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -52,6 +53,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $this->authUser($request->user()),
             ],
+            'menus' => BuilderNavigation::groupsFor($request->user()),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

@@ -2,6 +2,7 @@ export type * from './activity';
 export type * from './access';
 export type * from './app-settings';
 export type * from './auth';
+export type * from './builder';
 export type * from './dashboard';
 export type * from './internal-ops';
 export type * from './media';

@@ -38,6 +38,10 @@ class Access
 
     public const PERMISSION_VIEW_REPORTS = 'view reports';
 
+    public const PERMISSION_VIEW_BUILDER = 'view builder';
+
+    public const PERMISSION_MANAGE_BUILDER = 'manage builder';
+
     public static function roleNames(): array
     {
         return self::protectedRoles();
@@ -66,6 +70,8 @@ class Access
             self::PERMISSION_MANAGE_RECYCLE_BIN,
             self::PERMISSION_VIEW_NOTIFICATIONS,
             self::PERMISSION_VIEW_REPORTS,
+            self::PERMISSION_VIEW_BUILDER,
+            self::PERMISSION_MANAGE_BUILDER,
         ];
     }
 
@@ -116,6 +122,8 @@ class Access
             self::PERMISSION_MANAGE_RECYCLE_BIN => 'Allows the user to restore or permanently delete archived records.',
             self::PERMISSION_VIEW_NOTIFICATIONS => 'Allows the user to review and manage internal admin notifications.',
             self::PERMISSION_VIEW_REPORTS => 'Allows the user to view operational reports and export summaries.',
+            self::PERMISSION_VIEW_BUILDER => 'Allows the user to inspect builder-managed resources and menu metadata.',
+            self::PERMISSION_MANAGE_BUILDER => 'Allows the user to generate, delete, and manage builder-backed CRUD features.',
             default => 'Custom permission that can be attached to one or more roles.',
         };
     }
@@ -144,6 +152,8 @@ class Access
             self::PERMISSION_MANAGE_RECYCLE_BIN => 9,
             self::PERMISSION_VIEW_NOTIFICATIONS => 10,
             self::PERMISSION_VIEW_REPORTS => 11,
+            self::PERMISSION_VIEW_BUILDER => 12,
+            self::PERMISSION_MANAGE_BUILDER => 13,
             default => 100,
         };
     }
